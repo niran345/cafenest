@@ -1,0 +1,71 @@
+1
+00:00:00,000 --> 00:00:04,500
+CafeNest: QR menu, table ordering and café manager
+
+2
+00:00:04,514 --> 00:00:11,795
+Dashboard: sales today, live tickets and what needs you right now
+
+3
+00:00:11,795 --> 00:00:17,098
+Best sellers and busy hours help you plan staff and baking
+
+4
+00:00:17,098 --> 00:00:23,686
+Guests scan the QR code on their table: no app, no sign-up
+
+5
+00:00:23,686 --> 00:00:33,082
+Sizes, milks and extras with prices, plus dietary labels and allergens
+
+6
+00:00:33,082 --> 00:00:36,922
+Checkout with tips, sales tax and loyalty stamps by phone number
+
+7
+00:00:36,922 --> 00:00:42,006
+The order lands on the kitchen board instantly, with a chime
+
+8
+00:00:42,006 --> 00:00:47,034
+One tap moves it along. Guests follow every step on their phone
+
+9
+00:00:47,034 --> 00:00:51,718
+Guests can call staff or request the bill from the table
+
+10
+00:00:51,718 --> 00:01:00,648
+Tables: a live floor view with bills due and calls waiting
+
+11
+00:01:00,648 --> 00:01:05,142
+Print a QR card for every table in one click
+
+12
+00:01:05,142 --> 00:01:15,613
+Counter orders for walk-ins and phone orders
+
+13
+00:01:15,613 --> 00:01:19,117
+Menu: prices, margins, photos, options and stock counts
+
+14
+00:01:19,117 --> 00:01:23,314
+Run out? Flip the switch and it shows sold out on every phone
+
+15
+00:01:23,314 --> 00:01:27,279
+Loyalty: a digital stamp card. 9 visits = a free drink
+
+16
+00:01:27,279 --> 00:01:35,624
+Monthly report: print or save as PDF for your accountant
+
+17
+00:01:35,624 --> 00:01:42,027
+Ask CafeNest answers from your live numbers, offline
+
+18
+00:01:42,082 --> 00:01:46,584
+CafeNest: full source code for every device, optional AWS setup within 7 days, lifetime support
