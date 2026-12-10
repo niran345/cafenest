@@ -1,0 +1,155 @@
+# Builds one-click installers for every platform and publishes them.
+#  - Web/PWA  → GitHub Pages (open the link, click "Install app")
+#  - Windows  → CafeNest-Setup-x.y.z.exe (one-click NSIS installer)
+#  - macOS    → CafeNest-x.y.z.dmg (universal: Intel + Apple Silicon)
+#  - Linux    → .AppImage (double-click) + .deb
+#  - Android  → CafeNest.apk
+# Trigger: push a tag like v1.0.0, or run it manually from the Actions tab.
+name: Build & release installers
+
+on:
+  push:
+    tags: ["v*"]
+    branches: [main]   # builds installers as workflow artifacts on every main push
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - uses: actions/upload-artifact@v4
+        with: { name: web-dist, path: web/dist }
+      - uses: actions/configure-pages@v5
+        continue-on-error: true
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web/dist }
+
+  pages:
+    needs: web
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    continue-on-error: true   # enable Settings → Pages → Source: GitHub Actions
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  desktop:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: web-dist, path: web/dist }
+      - run: npm install
+        working-directory: apps/desktop
+      - name: Configure code signing (only if secrets are set)
+        shell: bash
+        env:
+          S_CSC_LINK: ${{ secrets.CSC_LINK }}
+          S_CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          S_APPLE_ID: ${{ secrets.APPLE_ID }}
+          S_APPLE_PW: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          S_APPLE_TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -n "$S_CSC_LINK" ]; then
+            echo "CSC_LINK=$S_CSC_LINK" >> "$GITHUB_ENV"
+            echo "CSC_KEY_PASSWORD=$S_CSC_KEY_PASSWORD" >> "$GITHUB_ENV"
+          else
+            echo "CSC_IDENTITY_AUTO_DISCOVERY=false" >> "$GITHUB_ENV"
+          fi
+          if [ -n "$S_APPLE_ID" ]; then
+            echo "APPLE_ID=$S_APPLE_ID" >> "$GITHUB_ENV"
+            echo "APPLE_APP_SPECIFIC_PASSWORD=$S_APPLE_PW" >> "$GITHUB_ENV"
+            echo "APPLE_TEAM_ID=$S_APPLE_TEAM" >> "$GITHUB_ENV"
+          fi
+      - run: npm run dist
+        working-directory: apps/desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.dmg
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/download-artifact@v4
+        with: { name: web-dist, path: web/dist }
+      - name: Create Android project
+        working-directory: apps/mobile
+        run: |
+          npm install
+          npm run add:android
+          npx cap sync android
+      - name: Build APK
+        working-directory: apps/mobile/android
+        run: |
+          chmod +x gradlew
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > release.jks
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file=$PWD/release.jks \
+              -Pandroid.injected.signing.store.password="${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" \
+              -Pandroid.injected.signing.key.alias="${{ secrets.ANDROID_KEY_ALIAS }}" \
+              -Pandroid.injected.signing.key.password="${{ secrets.ANDROID_KEY_PASSWORD }}"
+            cp app/build/outputs/apk/release/app-release.apk ../CafeNest.apk
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../CafeNest.apk
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: android-apk, path: apps/mobile/CafeNest.apk }
+
+  release:
+    needs: [desktop, android]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.exe
+            out/*.dmg
+            out/*.AppImage
+            out/*.deb
+            out/*.apk
+          body: |
+            ## One-click install
+            | Device | Download |
+            |---|---|
+            | Windows 10/11 | `CafeNest-Setup-*.exe` |
+            | macOS (Intel & Apple Silicon) | `CafeNest-*.dmg` |
+            | Linux | `CafeNest-*.AppImage` (double-click) or `.deb` |
+            | Android 7+ | `CafeNest.apk` |
+            | iPhone / iPad | Open the web link in Safari → Share → Add to Home Screen |
+            | Any device | Open the web link → click **Install app** |

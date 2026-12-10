@@ -1,0 +1,12 @@
+{
+  "appId": "com.cafenest.app",
+  "appName": "CafeNest",
+  "webDir": "www",
+  "backgroundColor": "#2A1A12",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,19 @@
+# One command to run the whole stack on any server or laptop with Docker:
+#   docker compose up -d   →  web on http://localhost:8080, API on http://localhost:8081
+services:
+  api:
+    build: ./backend
+    ports: ["8081:8081"]
+    environment:
+      CORS_ORIGINS: "*"
+      CAFENEST_API_KEY: "change-me"
+      CAFENEST_DATA_DIR: /data
+    volumes: ["cafenest-data:/data"]
+    restart: unless-stopped
+  web:
+    build: ./web
+    ports: ["8080:80"]
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  cafenest-data:

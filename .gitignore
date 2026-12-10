@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+apps/desktop/app/
+apps/desktop/release/
+apps/desktop/node_modules/
+apps/mobile/www/
+apps/mobile/android/
+apps/mobile/ios/
+.DS_Store
+mock-api/data/
+backend/data/

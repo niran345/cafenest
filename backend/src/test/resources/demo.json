@@ -1,0 +1,1369 @@
+{
+ "version": 1,
+ "demo": true,
+ "cafe": {
+  "name": "Brew & Bloom Café",
+  "tagline": "Specialty coffee & all-day breakfast",
+  "currency": "USD",
+  "locale": "en-US",
+  "taxRate": 8.875,
+  "serviceCharge": 0,
+  "tips": [
+   0,
+   15,
+   18,
+   20
+  ],
+  "loyaltyGoal": 9,
+  "hours": "Mon–Fri 7am–6pm · Sat–Sun 8am–5pm",
+  "phone": "(212) 555-0148",
+  "address": "214 Bloom Street, Brooklyn, NY 11201",
+  "wifi": "BrewBloom-Guest / latteart",
+  "payLink": "",
+  "kitchenSound": true,
+  "guestUrl": ""
+ },
+ "categories": [
+  {
+   "id": "coffee",
+   "name": "Coffee",
+   "icon": "☕",
+   "sort": 0
+  },
+  {
+   "id": "tea",
+   "name": "Tea & more",
+   "icon": "🍵",
+   "sort": 1
+  },
+  {
+   "id": "cold",
+   "name": "Cold drinks",
+   "icon": "🧊",
+   "sort": 2
+  },
+  {
+   "id": "breakfast",
+   "name": "All-day breakfast",
+   "icon": "🍳",
+   "sort": 3
+  },
+  {
+   "id": "bakery",
+   "name": "Bakery",
+   "icon": "🥐",
+   "sort": 4
+  },
+  {
+   "id": "bowls",
+   "name": "Bowls & toasts",
+   "icon": "🥑",
+   "sort": 5
+  },
+  {
+   "id": "sweets",
+   "name": "Sweets",
+   "icon": "🍰",
+   "sort": 6
+  }
+ ],
+ "modGroups": [
+  {
+   "id": "size",
+   "name": "Size",
+   "required": true,
+   "multi": false,
+   "options": [
+    {
+     "id": "size-s",
+     "name": "Small 8 oz",
+     "price": 0
+    },
+    {
+     "id": "size-m",
+     "name": "Medium 12 oz",
+     "price": 0.6
+    },
+    {
+     "id": "size-l",
+     "name": "Large 16 oz",
+     "price": 1.1
+    }
+   ]
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "required": false,
+   "multi": false,
+   "options": [
+    {
+     "id": "milk-whole",
+     "name": "Whole milk",
+     "price": 0
+    },
+    {
+     "id": "milk-oat",
+     "name": "Oat milk",
+     "price": 0.75
+    },
+    {
+     "id": "milk-almond",
+     "name": "Almond milk",
+     "price": 0.75
+    },
+    {
+     "id": "milk-skim",
+     "name": "Skim milk",
+     "price": 0
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "name": "Extras",
+   "required": false,
+   "multi": true,
+   "options": [
+    {
+     "id": "x-shot",
+     "name": "Extra shot",
+     "price": 1
+    },
+    {
+     "id": "x-vanilla",
+     "name": "Vanilla syrup",
+     "price": 0.6
+    },
+    {
+     "id": "x-caramel",
+     "name": "Caramel syrup",
+     "price": 0.6
+    },
+    {
+     "id": "x-decaf",
+     "name": "Make it decaf",
+     "price": 0
+    }
+   ]
+  },
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "required": true,
+   "multi": false,
+   "options": [
+    {
+     "id": "eggs-scr",
+     "name": "Scrambled",
+     "price": 0
+    },
+    {
+     "id": "eggs-fried",
+     "name": "Fried",
+     "price": 0
+    },
+    {
+     "id": "eggs-poached",
+     "name": "Poached",
+     "price": 0
+    }
+   ]
+  },
+  {
+   "id": "add",
+   "name": "Add-ons",
+   "required": false,
+   "multi": true,
+   "options": [
+    {
+     "id": "add-bacon",
+     "name": "Bacon",
+     "price": 2.5
+    },
+    {
+     "id": "add-avo",
+     "name": "Avocado",
+     "price": 2
+    },
+    {
+     "id": "add-salmon",
+     "name": "Smoked salmon",
+     "price": 3.5
+    },
+    {
+     "id": "add-gf",
+     "name": "Gluten-free bread",
+     "price": 1.5
+    }
+   ]
+  },
+  {
+   "id": "warm",
+   "name": "Serve",
+   "required": false,
+   "multi": false,
+   "options": [
+    {
+     "id": "warm-yes",
+     "name": "Warmed up",
+     "price": 0
+    },
+    {
+     "id": "warm-no",
+     "name": "As is",
+     "price": 0
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "espresso",
+   "catId": "coffee",
+   "name": "Espresso",
+   "price": 3.25,
+   "icon": "☕",
+   "hue": 25,
+   "desc": "A double shot of our house blend, notes of cocoa and cherry.",
+   "modGroups": [
+    "extras"
+   ],
+   "tags": [
+    "vegan"
+   ],
+   "allergens": [],
+   "stock": null,
+   "cost": 0.55,
+   "prep": 2,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "latte",
+   "catId": "coffee",
+   "name": "Caffè Latte",
+   "price": 4.95,
+   "icon": "🥛",
+   "hue": 30,
+   "desc": "Double espresso with silky steamed milk.",
+   "modGroups": [
+    "size",
+    "milk",
+    "extras"
+   ],
+   "tags": [
+    "popular"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "stock": null,
+   "cost": 1.1,
+   "prep": 3,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "cappuccino",
+   "catId": "coffee",
+   "name": "Cappuccino",
+   "price": 4.75,
+   "icon": "☕",
+   "hue": 28,
+   "desc": "Equal parts espresso, steamed milk and velvety foam.",
+   "modGroups": [
+    "size",
+    "milk",
+    "extras"
+   ],
+   "tags": [
+    "popular"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "stock": null,
+   "cost": 1.05,
+   "prep": 3,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "flatwhite",
+   "catId": "coffee",
+   "name": "Flat White",
+   "price": 4.85,
+   "icon": "☕",
+   "hue": 22,
+   "desc": "Ristretto shots with a thin layer of microfoam.",
+   "modGroups": [
+    "milk",
+    "extras"
+   ],
+   "tags": [],
+   "allergens": [
+    "milk"
+   ],
+   "stock": null,
+   "cost": 1.05,
+   "prep": 3,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "mocha",
+   "catId": "coffee",
+   "name": "Mocha",
+   "price": 5.45,
+   "icon": "🍫",
+   "hue": 15,
+   "desc": "Espresso, dark chocolate and steamed milk.",
+   "modGroups": [
+    "size",
+    "milk",
+    "extras"
+   ],
+   "tags": [],
+   "allergens": [
+    "milk"
+   ],
+   "stock": null,
+   "cost": 1.3,
+   "prep": 4,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "americano",
+   "catId": "coffee",
+   "name": "Americano",
+   "price": 3.75,
+   "icon": "☕",
+   "hue": 20,
+   "desc": "Double espresso topped with hot water.",
+   "modGroups": [
+    "size",
+    "extras"
+   ],
+   "tags": [
+    "vegan"
+   ],
+   "allergens": [],
+   "stock": null,
+   "cost": 0.6,
+   "prep": 2,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "matcha",
+   "catId": "tea",
+   "name": "Matcha Latte",
+   "price": 5.25,
+   "icon": "🍵",
+   "hue": 95,
+   "desc": "Ceremonial-grade matcha whisked with your choice of milk.",
+   "modGroups": [
+    "size",
+    "milk"
+   ],
+   "tags": [
+    "new"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "stock": null,
+   "cost": 1.4,
+   "prep": 4,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "chai",
+   "catId": "tea",
+   "name": "Spiced Chai Latte",
+   "price": 4.95,
+   "icon": "🫖",
+   "hue": 35,
+   "desc": "House-brewed masala chai with steamed milk.",
+   "modGroups": [
+    "size",
+    "milk"
+   ],
+   "tags": [
+    "popular"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "stock": null,
+   "cost": 1.1,
+   "prep": 3,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "tea",
+   "catId": "tea",
+   "name": "Loose-leaf Tea",
+   "price": 3.5,
+   "icon": "🍃",
+   "hue": 110,
+   "desc": "Earl Grey, English Breakfast, Jasmine Green or Chamomile.",
+   "modGroups": [
+    "size"
+   ],
+   "tags": [
+    "vegan"
+   ],
+   "allergens": [],
+   "stock": null,
+   "cost": 0.45,
+   "prep": 2,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "hotchoc",
+   "catId": "tea",
+   "name": "Hot Chocolate",
+   "price": 4.5,
+   "icon": "🍫",
+   "hue": 12,
+   "desc": "Rich Belgian chocolate, whipped cream optional.",
+   "modGroups": [
+    "size",
+    "milk"
+   ],
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "stock": null,
+   "cost": 1,
+   "prep": 3,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "coldbrew",
+   "catId": "cold",
+   "name": "Cold Brew",
+   "price": 4.75,
+   "icon": "🧊",
+   "hue": 210,
+   "desc": "Steeped for 18 hours, smooth and bold.",
+   "modGroups": [
+    "size",
+    "milk",
+    "extras"
+   ],
+   "tags": [
+    "vegan",
+    "popular"
+   ],
+   "allergens": [],
+   "stock": null,
+   "cost": 0.8,
+   "prep": 1,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "icedlatte",
+   "catId": "cold",
+   "name": "Iced Vanilla Latte",
+   "price": 5.5,
+   "icon": "🥤",
+   "hue": 200,
+   "desc": "Espresso, vanilla and milk over ice.",
+   "modGroups": [
+    "size",
+    "milk",
+    "extras"
+   ],
+   "tags": [],
+   "allergens": [
+    "milk"
+   ],
+   "stock": null,
+   "cost": 1.25,
+   "prep": 3,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "lemonade",
+   "catId": "cold",
+   "name": "Mint Lemonade",
+   "price": 4.25,
+   "icon": "🍋",
+   "hue": 55,
+   "desc": "Fresh-squeezed lemons, mint and a little cane sugar.",
+   "modGroups": [
+    "size"
+   ],
+   "tags": [
+    "vegan",
+    "gf"
+   ],
+   "allergens": [],
+   "stock": 24,
+   "cost": 0.7,
+   "prep": 2,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "smoothie",
+   "catId": "cold",
+   "name": "Berry Smoothie",
+   "price": 6.5,
+   "icon": "🫐",
+   "hue": 300,
+   "desc": "Mixed berries, banana, Greek yogurt and honey.",
+   "modGroups": [],
+   "tags": [
+    "gf",
+    "vegetarian"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "stock": 18,
+   "cost": 1.9,
+   "prep": 4,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "avotoast",
+   "catId": "bowls",
+   "name": "Avocado Toast",
+   "price": 11.5,
+   "icon": "🥑",
+   "hue": 100,
+   "desc": "Smashed avocado, chili flakes, lemon and feta on sourdough.",
+   "modGroups": [
+    "add"
+   ],
+   "tags": [
+    "popular",
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "stock": 22,
+   "cost": 3.2,
+   "prep": 8,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "acai",
+   "catId": "bowls",
+   "name": "Açaí Bowl",
+   "price": 12.25,
+   "icon": "🫐",
+   "hue": 280,
+   "desc": "Açaí, granola, banana, berries and almond butter.",
+   "modGroups": [],
+   "tags": [
+    "vegan",
+    "gf"
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "stock": 14,
+   "cost": 3.6,
+   "prep": 6,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "breakfastsand",
+   "catId": "breakfast",
+   "name": "Breakfast Sandwich",
+   "price": 9.75,
+   "icon": "🥪",
+   "hue": 40,
+   "desc": "Egg, cheddar and chipotle mayo on a brioche bun.",
+   "modGroups": [
+    "eggs",
+    "add"
+   ],
+   "tags": [
+    "popular"
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "stock": 20,
+   "cost": 2.6,
+   "prep": 7,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "pancakes",
+   "catId": "breakfast",
+   "name": "Buttermilk Pancakes",
+   "price": 12.5,
+   "icon": "🥞",
+   "hue": 38,
+   "desc": "Three fluffy pancakes, maple syrup and berries.",
+   "modGroups": [
+    "add"
+   ],
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "stock": null,
+   "cost": 2.4,
+   "prep": 10,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "eggsbene",
+   "catId": "breakfast",
+   "name": "Eggs Benedict",
+   "price": 14.5,
+   "icon": "🍳",
+   "hue": 45,
+   "desc": "Poached eggs, ham and hollandaise on English muffins.",
+   "modGroups": [
+    "add"
+   ],
+   "tags": [],
+   "allergens": [
+    "egg",
+    "gluten",
+    "milk"
+   ],
+   "stock": 16,
+   "cost": 3.9,
+   "prep": 12,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "omelette",
+   "catId": "breakfast",
+   "name": "Garden Omelette",
+   "price": 12.75,
+   "icon": "🍳",
+   "hue": 80,
+   "desc": "Three eggs, spinach, mushrooms, tomato and goat cheese.",
+   "modGroups": [
+    "add"
+   ],
+   "tags": [
+    "gf",
+    "vegetarian"
+   ],
+   "allergens": [
+    "egg",
+    "milk"
+   ],
+   "stock": null,
+   "cost": 3,
+   "prep": 10,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "croissant",
+   "catId": "bakery",
+   "name": "Butter Croissant",
+   "price": 3.95,
+   "icon": "🥐",
+   "hue": 35,
+   "desc": "Flaky, all-butter, baked every morning.",
+   "modGroups": [
+    "warm"
+   ],
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten",
+    "milk",
+    "egg"
+   ],
+   "stock": 30,
+   "cost": 0.9,
+   "prep": 1,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "almondcroissant",
+   "catId": "bakery",
+   "name": "Almond Croissant",
+   "price": 4.75,
+   "icon": "🥐",
+   "hue": 30,
+   "desc": "Filled with almond frangipane and toasted almonds.",
+   "modGroups": [
+    "warm"
+   ],
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten",
+    "milk",
+    "egg",
+    "nuts"
+   ],
+   "stock": 4,
+   "cost": 1.2,
+   "prep": 1,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "muffin",
+   "catId": "bakery",
+   "name": "Blueberry Muffin",
+   "price": 3.75,
+   "icon": "🧁",
+   "hue": 260,
+   "desc": "Bursting with blueberries and a crumble top.",
+   "modGroups": [
+    "warm"
+   ],
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten",
+    "milk",
+    "egg"
+   ],
+   "stock": 20,
+   "cost": 0.8,
+   "prep": 1,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "bagel",
+   "catId": "bakery",
+   "name": "Everything Bagel",
+   "price": 4.25,
+   "icon": "🥯",
+   "hue": 32,
+   "desc": "With cream cheese or butter.",
+   "modGroups": [
+    "warm"
+   ],
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten",
+    "milk",
+    "sesame"
+   ],
+   "stock": 3,
+   "cost": 0.9,
+   "prep": 2,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "cheesecake",
+   "catId": "sweets",
+   "name": "NY Cheesecake",
+   "price": 6.75,
+   "icon": "🍰",
+   "hue": 345,
+   "desc": "Classic baked cheesecake with berry compote.",
+   "modGroups": [],
+   "tags": [
+    "vegetarian"
+   ],
+   "allergens": [
+    "gluten",
+    "milk",
+    "egg"
+   ],
+   "stock": 10,
+   "cost": 1.8,
+   "prep": 2,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "cookie",
+   "catId": "sweets",
+   "name": "Choc Chip Cookie",
+   "price": 2.95,
+   "icon": "🍪",
+   "hue": 28,
+   "desc": "Brown-butter cookie with sea salt.",
+   "modGroups": [
+    "warm"
+   ],
+   "tags": [
+    "vegetarian",
+    "popular"
+   ],
+   "allergens": [
+    "gluten",
+    "milk",
+    "egg"
+   ],
+   "stock": 26,
+   "cost": 0.5,
+   "prep": 1,
+   "available": true,
+   "photo": ""
+  },
+  {
+   "id": "brownie",
+   "catId": "sweets",
+   "name": "Fudge Brownie",
+   "price": 3.95,
+   "icon": "🍫",
+   "hue": 20,
+   "desc": "Dense dark-chocolate brownie, gluten-free.",
+   "modGroups": [
+    "warm"
+   ],
+   "tags": [
+    "gf",
+    "vegetarian"
+   ],
+   "allergens": [
+    "egg",
+    "milk"
+   ],
+   "stock": 0,
+   "cost": 0.7,
+   "prep": 1,
+   "available": false,
+   "photo": ""
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "name": "Table 1",
+   "seats": 2,
+   "area": "Window"
+  },
+  {
+   "id": "T2",
+   "name": "Table 2",
+   "seats": 2,
+   "area": "Window"
+  },
+  {
+   "id": "T3",
+   "name": "Table 3",
+   "seats": 4,
+   "area": "Window"
+  },
+  {
+   "id": "T4",
+   "name": "Table 4",
+   "seats": 4,
+   "area": "Main room"
+  },
+  {
+   "id": "T5",
+   "name": "Table 5",
+   "seats": 4,
+   "area": "Main room"
+  },
+  {
+   "id": "T6",
+   "name": "Table 6",
+   "seats": 6,
+   "area": "Main room"
+  },
+  {
+   "id": "B1",
+   "name": "Bar 1",
+   "seats": 1,
+   "area": "Coffee bar"
+  },
+  {
+   "id": "B2",
+   "name": "Bar 2",
+   "seats": 1,
+   "area": "Coffee bar"
+  },
+  {
+   "id": "P1",
+   "name": "Patio 1",
+   "seats": 4,
+   "area": "Patio"
+  },
+  {
+   "id": "P2",
+   "name": "Patio 2",
+   "seats": 2,
+   "area": "Patio"
+  }
+ ],
+ "staff": [
+  {
+   "id": "s1",
+   "name": "Maya Chen",
+   "role": "Owner"
+  },
+  {
+   "id": "s2",
+   "name": "Diego Ruiz",
+   "role": "Barista"
+  },
+  {
+   "id": "s3",
+   "name": "Priya Shah",
+   "role": "Kitchen"
+  }
+ ],
+ "customers": [
+  {
+   "id": "c1",
+   "name": "Olivia Johnson",
+   "phone": "(917) 555-1100",
+   "stamps": 8,
+   "rewards": 3,
+   "visits": 30,
+   "spent": 314.79,
+   "joined": "2026-11-07",
+   "lastVisit": "2026-12-09"
+  },
+  {
+   "id": "c2",
+   "name": "Liam Garcia",
+   "phone": "(917) 555-1137",
+   "stamps": 9,
+   "rewards": 3,
+   "visits": 33,
+   "spent": 416.19,
+   "joined": "2026-11-06",
+   "lastVisit": "2026-12-09"
+  },
+  {
+   "id": "c3",
+   "name": "Emma Miller",
+   "phone": "(917) 555-1174",
+   "stamps": 4,
+   "rewards": 2,
+   "visits": 26,
+   "spent": 350.18,
+   "joined": "2026-11-06",
+   "lastVisit": "2026-12-09"
+  }
+ ],
+ "orders": [
+  {
+   "id": "o-live-1",
+   "no": 2224,
+   "at": "2026-12-10T06:35:40",
+   "source": "qr",
+   "type": "dine_in",
+   "table": "B1",
+   "lines": [
+    {
+     "itemId": "matcha",
+     "name": "Matcha Latte",
+     "icon": "🍵",
+     "catId": "tea",
+     "qty": 1,
+     "unit": 6.6,
+     "mods": [
+      {
+       "group": "Size",
+       "optionId": "size-m",
+       "name": "Medium 12 oz",
+       "price": 0.6
+      },
+      {
+       "group": "Milk",
+       "optionId": "milk-oat",
+       "name": "Oat milk",
+       "price": 0.75
+      }
+     ],
+     "note": ""
+    }
+   ],
+   "subtotal": 6.6,
+   "service": 0,
+   "tax": 0.59,
+   "tip": 0.99,
+   "total": 8.18,
+   "customer": {
+    "name": "",
+    "phone": ""
+   },
+   "note": "",
+   "status": "new",
+   "statusAt": {
+    "new": "2026-12-10T06:35:40"
+   },
+   "updatedAt": "2026-12-10T06:35:40",
+   "paid": false,
+   "payMethod": "",
+   "paidAt": ""
+  },
+  {
+   "id": "o-live-3",
+   "no": 2223,
+   "at": "2026-12-10T06:33:40",
+   "source": "qr",
+   "type": "dine_in",
+   "table": "T6",
+   "lines": [
+    {
+     "itemId": "pancakes",
+     "name": "Buttermilk Pancakes",
+     "icon": "🥞",
+     "catId": "breakfast",
+     "qty": 1,
+     "unit": 15,
+     "mods": [
+      {
+       "group": "Add-ons",
+       "optionId": "add-bacon",
+       "name": "Bacon",
+       "price": 2.5
+      }
+     ],
+     "note": ""
+    },
+    {
+     "itemId": "omelette",
+     "name": "Garden Omelette",
+     "icon": "🍳",
+     "catId": "breakfast",
+     "qty": 1,
+     "unit": 14.25,
+     "mods": [
+      {
+       "group": "Add-ons",
+       "optionId": "add-gf",
+       "name": "Gluten-free bread",
+       "price": 1.5
+      }
+     ],
+     "note": ""
+    },
+    {
+     "itemId": "chai",
+     "name": "Spiced Chai Latte",
+     "icon": "🫖",
+     "catId": "tea",
+     "qty": 1,
+     "unit": 5.55,
+     "mods": [
+      {
+       "group": "Size",
+       "optionId": "size-m",
+       "name": "Medium 12 oz",
+       "price": 0.6
+      }
+     ],
+     "note": ""
+    },
+    {
+     "itemId": "hotchoc",
+     "name": "Hot Chocolate",
+     "icon": "🍫",
+     "catId": "tea",
+     "qty": 1,
+     "unit": 4.5,
+     "mods": [
+      {
+       "group": "Size",
+       "optionId": "size-s",
+       "name": "Small 8 oz",
+       "price": 0
+      }
+     ],
+     "note": ""
+    }
+   ],
+   "subtotal": 39.3,
+   "service": 0,
+   "tax": 3.49,
+   "tip": 7.07,
+   "total": 49.86,
+   "customer": {
+    "name": "Noah Davis",
+    "phone": "(917) 555-1211"
+   },
+   "note": "",
+   "status": "new",
+   "statusAt": {
+    "new": "2026-12-10T06:33:40"
+   },
+   "updatedAt": "2026-12-10T06:33:40",
+   "paid": false,
+   "payMethod": "",
+   "paidAt": ""
+  },
+  {
+   "id": "o-live-4",
+   "no": 2222,
+   "at": "2026-12-10T06:32:40",
+   "source": "qr",
+   "type": "pickup",
+   "table": null,
+   "lines": [
+    {
+     "itemId": "icedlatte",
+     "name": "Iced Vanilla Latte",
+     "icon": "🥤",
+     "catId": "cold",
+     "qty": 1,
+     "unit": 7.95,
+     "mods": [
+      {
+       "group": "Size",
+       "optionId": "size-l",
+       "name": "Large 16 oz",
+       "price": 1.1
+      },
+      {
+       "group": "Milk",
+       "optionId": "milk-oat",
+       "name": "Oat milk",
+       "price": 0.75
+      },
+      {
+       "group": "Extras",
+       "optionId": "x-caramel",
+       "name": "Caramel syrup",
+       "price": 0.6
+      }
+     ],
+     "note": ""
+    },
+    {
+     "itemId": "muffin",
+     "name": "Blueberry Muffin",
+     "icon": "🧁",
+     "catId": "bakery",
+     "qty": 1,
+     "unit": 3.75,
+     "mods": [
+      {
+       "group": "Serve",
+       "optionId": "warm-no",
+       "name": "As is",
+       "price": 0
+      }
+     ],
+     "note": ""
+    }
+   ],
+   "subtotal": 11.7,
+   "service": 0,
+   "tax": 1.04,
+   "tip": 0,
+   "total": 12.74,
+   "customer": {
+    "name": "Jordan",
+    "phone": ""
+   },
+   "note": "",
+   "status": "ready",
+   "statusAt": {
+    "new": "2026-12-10T06:32:40",
+    "preparing": "2026-12-10T06:33:40",
+    "ready": "2026-12-10T06:35:40"
+   },
+   "updatedAt": "2026-12-10T06:32:40",
+   "paid": true,
+   "payMethod": "Apple Pay",
+   "paidAt": "2026-12-10T06:32:40"
+  },
+  {
+   "id": "o-live-6",
+   "no": 2221,
+   "at": "2026-12-10T06:30:40",
+   "source": "qr",
+   "type": "dine_in",
+   "table": "T2",
+   "lines": [
+    {
+     "itemId": "cappuccino",
+     "name": "Cappuccino",
+     "icon": "☕",
+     "catId": "coffee",
+     "qty": 1,
+     "unit": 5.5,
+     "mods": [
+      {
+       "group": "Size",
+       "optionId": "size-s",
+       "name": "Small 8 oz",
+       "price": 0
+      },
+      {
+       "group": "Milk",
+       "optionId": "milk-almond",
+       "name": "Almond milk",
+       "price": 0.75
+      }
+     ],
+     "note": ""
+    },
+    {
+     "itemId": "croissant",
+     "name": "Butter Croissant",
+     "icon": "🥐",
+     "catId": "bakery",
+     "qty": 1,
+     "unit": 3.95,
+     "mods": [
+      {
+       "group": "Serve",
+       "optionId": "warm-yes",
+       "name": "Warmed up",
+       "price": 0
+      }
+     ],
+     "note": ""
+    }
+   ],
+   "subtotal": 9.45,
+   "service": 0,
+   "tax": 0.84,
+   "tip": 1.42,
+   "total": 11.71,
+   "customer": {
+    "name": "",
+    "phone": ""
+   },
+   "note": "",
+   "status": "new",
+   "statusAt": {
+    "new": "2026-12-10T06:30:40"
+   },
+   "updatedAt": "2026-12-10T06:30:40",
+   "paid": false,
+   "payMethod": "",
+   "paidAt": ""
+  },
+  {
+   "id": "o-live-9",
+   "no": 2220,
+   "at": "2026-12-10T06:27:40",
+   "source": "qr",
+   "type": "dine_in",
+   "table": "P1",
+   "lines": [
+    {
+     "itemId": "avotoast",
+     "name": "Avocado Toast",
+     "icon": "🥑",
+     "catId": "bowls",
+     "qty": 1,
+     "unit": 13.5,
+     "mods": [
+      {
+       "group": "Add-ons",
+       "optionId": "add-avo",
+       "name": "Avocado",
+       "price": 2
+      }
+     ],
+     "note": ""
+    },
+    {
+     "itemId": "coldbrew",
+     "name": "Cold Brew",
+     "icon": "🧊",
+     "catId": "cold",
+     "qty": 1,
+     "unit": 5.85,
+     "mods": [
+      {
+       "group": "Size",
+       "optionId": "size-l",
+       "name": "Large 16 oz",
+       "price": 1.1
+      }
+     ],
+     "note": ""
+    },
+    {
+     "itemId": "smoothie",
+     "name": "Berry Smoothie",
+     "icon": "🫐",
+     "catId": "cold",
+     "qty": 1,
+     "unit": 6.5,
+     "mods": [],
+     "note": ""
+    }
+   ],
+   "subtotal": 25.85,
+   "service": 0,
+   "tax": 2.29,
+   "tip": 5.17,
+   "total": 33.31,
+   "customer": {
+    "name": "",
+    "phone": ""
+   },
+   "note": "",
+   "status": "preparing",
+   "statusAt": {
+    "new": "2026-12-10T06:27:40",
+    "preparing": "2026-12-10T06:28:40"
+   },
+   "updatedAt": "2026-12-10T06:27:40",
+   "paid": false,
+   "payMethod": "",
+   "paidAt": ""
+  }
+ ],
+ "calls": [
+  {
+   "id": "k-demo-1",
+   "table": "T3",
+   "kind": "bill",
+   "at": "2026-12-10T06:34:40",
+   "done": false,
+   "updatedAt": "2026-12-10T06:34:40"
+  },
+  {
+   "id": "k-demo-2",
+   "table": "P2",
+   "kind": "waiter",
+   "at": "2026-12-10T06:35:40",
+   "done": false,
+   "updatedAt": "2026-12-10T06:35:40"
+  }
+ ],
+ "activity": [
+  {
+   "at": "2026-12-10T01:06:40.762Z",
+   "text": "Demo café loaded"
+  }
+ ]
+}

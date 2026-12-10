@@ -1,0 +1,22 @@
+{
+  "name": "cafenest-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android & iOS shells for CafeNest (Capacitor)",
+  "scripts": {
+    "copy-web": "node -e \"require('fs').rmSync('www',{recursive:true,force:true});require('fs').cpSync('../../web/dist','www',{recursive:true})\"",
+    "add:android": "npm run copy-web && npx cap add android",
+    "add:ios": "npm run copy-web && npx cap add ios",
+    "sync": "npm run copy-web && npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
