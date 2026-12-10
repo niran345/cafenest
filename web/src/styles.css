@@ -407,7 +407,7 @@ textarea { resize: vertical; }
 .g-totals .tot { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--ink); border-top: 1px dashed var(--line); padding-top: 8px; }
 .g-small { font-size: 12.5px; text-align: center; margin: 10px 0 0; }
 .g-warn { background: var(--warnbg); color: var(--warn); padding: 10px 13px; border-radius: 12px; margin-top: 10px; font-size: 13.5px; font-weight: 600; }
-.g-toast { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: var(--sage); color: #fff; padding: 11px 18px; border-radius: 99px; font-weight: 700; z-index: 45; box-shadow: 0 10px 30px rgba(0,0,0,.2); animation: rise .2s; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+.g-toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); background: var(--sage); color: #fff; padding: 11px 18px; border-radius: 99px; font-weight: 700; z-index: 45; box-shadow: 0 10px 30px rgba(0,0,0,.2); animation: rise .2s; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
 .g-error { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; }
 .g-track { max-width: 620px; margin: 18px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
 .g-ticket { background: var(--panel); color: var(--ink); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); border: 1px solid var(--line); }

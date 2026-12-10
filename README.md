@@ -101,6 +101,18 @@ cd backend && mvn verify      # Spring MockMvc API tests
 ```
 `.github/workflows/ci.yml` runs all three on every push. `release.yml` builds every installer on each push to `main` (as artifacts) and publishes them on `v*` tags.
 
+## 📦 Build your own installers (3 steps)
+
+1. Create a **private** GitHub repo and push this folder to it.
+2. Optional, for a hosted web link: **Settings → Pages → Source → GitHub Actions**.
+3. Tag a release (or on GitHub: **Releases → Draft a new release → tag `v1.0.0` → Publish**):
+   ```bash
+   git tag v1.0.0 && git push origin v1.0.0
+   ```
+   About 15 minutes later, **Releases** has the `.exe`, `.dmg`, `.AppImage`, `.deb` and `.apk`.
+
+**No build tools at all?** `prebuilt/web/` is a ready-to-host copy. Upload it to any static host and it works.
+
 ## 📁 Project layout
 
 ```
